@@ -1,0 +1,14 @@
+{
+  "appId": "uz.ibrohim.tv",
+  "appName": "IBROHIM IPTV",
+  "webDir": "www",
+  "backgroundColor": "#12062e",
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#12062e"
+  },
+  "plugins": {
+    "CapacitorHttp": { "enabled": true },
+    "SystemBars": { "style": "LIGHT" }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "ibrohim-tv",
+  "version": "1.0.0",
+  "description": "IBROHIM IPTV — Android ilova (Capacitor)",
+  "private": true,
+  "scripts": {
+    "web": "python3 scripts/prepare_web.py",
+    "icons": "capacitor-assets generate --android",
+    "patch": "python3 scripts/patch_android.py",
+    "sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor-community/keep-awake": "^8.0.0",
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "hls.js": "1.5.17"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.0.0"
+  }
+}
