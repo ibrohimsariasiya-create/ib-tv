@@ -1,0 +1,35 @@
+- name: ⬆️ Artifact sifatida yuklash
+        uses: actions/upload-artifact@v4
+        with:
+          name: IBROHIM-TV-v${{ steps.patch.outputs.version }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: 🏷️ "latest" tegini yangilash
+        if: github.ref_type == 'branch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -f latest
+          git push -f origin latest
+
+      - name: 🚀 Latest (test) release
+        if: github.ref_type == 'branch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: "🧪 Oxirgi test build"
+          prerelease: true
+          make_latest: false
+          body: |
+            Avtomatik test build — v${{ steps.patch.outputs.version }}
+            APK'ni telefonda yuklab olib o‘rnating.
+          files: dist-latest/*
+
+      - name: 🚀 Versiyali release (v* tegi)
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: dist/*
